@@ -1,13 +1,21 @@
 {
   "lede": "Placeholder intro: video packages, interviews, and recaps produced by the Jaguar News broadcast team.",
   "featured_video_url": "",
+  "featured_video_file": "",
   "featured_video_title": "",
   "featured_video_description": "",
   "videos": [
     {
-      "title": "Video one",
-      "length": "3:42",
-      "youtube_url": "https://www.youtube.com/watch?v=AdJkqGo_9Qk"
+      "title": "Suicide Awareness",
+      "length": "5:35",
+      "youtube_url": "https://www.youtube.com/watch?v=1nQKFaUXf_A",
+      "video_file": ""
+    },
+    {
+      "title": "Tips to be Kind",
+      "length": "6:08",
+      "youtube_url": "https://www.youtube.com/watch?v=7V9MDkESaNM",
+      "video_file": ""
     }
   ]
 }
