@@ -581,7 +581,7 @@ a.card{ text-decoration:none; color:inherit; }
   border-radius:50%;
 }
 .department-leader-photo .ph{ aspect-ratio:1/1; border-radius:50%; }
-.department-leader-photo .ph::after{ border-radius:999px; font-size:.6rem; padding:3px 6px; }
+.department-leader-photo .ph::after{ border-radius:1400px; font-size:.6rem; padding:3px 6px; }
 .department-leader-body .role{
   color:var(--purple);
   font-weight:700;
