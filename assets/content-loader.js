@@ -106,20 +106,6 @@
     "issue-row": (i) => `
       <span><strong>Issue No. ${esc(i.number)}</strong> — ${esc(i.title)}</span>
       <span class="issue-date">${esc(i.date)}</span>`,
-    "episode-row": (e) => `
-      <div class="ep-num">${esc(e.number)}</div>
-      <div>
-        <h3>${esc(e.title)}</h3>
-        <p style="margin:0;color:#555;font-size:.9rem">${esc(e.description)} · ${esc(e.length)}</p>
-        <div class="player-bar">
-          <div class="play-btn"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M10 8.5 16 12l-6 3.5z" fill="#1b1b1b"/></svg></div>
-          <div class="track"></div>
-          <span style="font-size:.8rem;color:#666">00:00 / ${esc(e.length)}</span>
-        </div>
-      </div>
-      ${e.youtube_url
-        ? `<button type="button" class="btn outline" data-youtube-popup="${esc(e.youtube_url)}">Listen</button>`
-        : `<button type="button" class="btn outline" disabled style="opacity:.5;cursor:not-allowed">Listen</button>`}`,
     "article-card": (a) => `
       ${a.photo ? `<img src="${esc(a.photo)}" alt="${esc(a.title || "")}" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-bottom:1.5px solid #1b1b1b">`
                  : `<div class="ph r-3-2" data-label="IMAGE 600×400"></div>`}
@@ -178,9 +164,9 @@
   }
 
   // wires up category filter buttons on any page that has a ".filters" bar
-  // immediately followed by the data-list it should filter (Articles' grid,
-  // Podcast's episode list, or any future page built the same way) — a no-op
-  // if a page has no .filters bar at all
+  // immediately followed by the data-list it should filter (the Articles grid,
+  // or any future page built the same way) — a no-op if a page has no .filters
+  // bar at all
   function wireFilterButtons() {
     const filterBar = document.querySelector(".filters");
     if (!filterBar) return;
@@ -201,54 +187,6 @@
     });
   }
   wireFilterButtons();
-
-  // ---- YouTube pop-up (used by the Podcast page's "Listen" button) ----
-  function ensureVideoModal() {
-    let modal = document.getElementById("video-modal-overlay");
-    if (modal) return modal;
-    modal = document.createElement("div");
-    modal.id = "video-modal-overlay";
-    modal.className = "video-modal-overlay";
-    modal.innerHTML = `
-      <div class="video-modal">
-        <button type="button" class="video-modal-close" aria-label="Close">&times;</button>
-        <div class="video-modal-body"></div>
-      </div>`;
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeVideoModal();
-    });
-    modal.querySelector(".video-modal-close").addEventListener("click", closeVideoModal);
-    document.body.appendChild(modal);
-    return modal;
-  }
-  function openVideoModal(url) {
-    const embed = youtubeEmbedUrl(url);
-    if (!embed) return;
-    const modal = ensureVideoModal();
-    modal.querySelector(".video-modal-body").innerHTML = `
-      <div class="video-embed">
-        <iframe src="${embed}" title="Episode video" allowfullscreen
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-      </div>`;
-    modal.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-  }
-  function closeVideoModal() {
-    const modal = document.getElementById("video-modal-overlay");
-    if (!modal) return;
-    modal.classList.remove("is-open");
-    modal.querySelector(".video-modal-body").innerHTML = ""; // stop playback
-    document.body.style.overflow = "";
-  }
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-youtube-popup]");
-    if (!btn) return;
-    e.preventDefault();
-    if (btn.dataset.youtubePopup) openVideoModal(btn.dataset.youtubePopup);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeVideoModal();
-  });
 
   // ---- remembering the last-seen content ----
   // We save the last JSON we fetched in the browser, so on every visit after the
