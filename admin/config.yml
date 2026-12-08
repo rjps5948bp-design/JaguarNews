@@ -87,29 +87,6 @@ collections:
               - {label: "Title", name: "title", widget: "string"}
               - {label: "Date", name: "date", widget: "string"}
 
-  - name: "podcast"
-    label: "Podcast Page"
-    files:
-      - name: "podcast"
-        label: "Podcast"
-        file: "data/podcast.json"
-        fields:
-          - {label: "Show description", name: "lede", widget: "text"}
-          - label: "Episodes"
-            name: "episodes"
-            widget: "list"
-            summary: "{{title}}"
-            fields:
-              - {label: "Episode number", name: "number", widget: "string"}
-              - label: "Category"
-                name: "category"
-                widget: "select"
-                options: ["News", "Opinion", "Features", "Culture"]
-              - {label: "Title", name: "title", widget: "string"}
-              - {label: "Description", name: "description", widget: "text"}
-              - {label: "Length (e.g. 24 min)", name: "length", widget: "string"}
-              - {label: "YouTube link (opens in a pop-up when someone clicks Listen)", name: "youtube_url", widget: "string", required: false}
-
   - name: "articles"
     label: "Articles Page"
     files:
